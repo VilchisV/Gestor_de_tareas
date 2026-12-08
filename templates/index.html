@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tareas</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Mis tareas</h1>
+    <ul>
+    {% for t in tareas %}
+    <li>{{t.titulo}}({{t.estado}})</li>
+    {%else%}
+    <li>No hay tareas todavia</li>
+    {%endfor%}
+    </ul>
+    <script href="/static/main.js"></script>
+</body>
+</html>
