@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, render_template
+from flask import Flask, render_template, request,redirect,url_for
 
 app=Flask(__name__)
 
@@ -20,6 +20,19 @@ def index():
     tareas=conn.execute("SELECT * FROM tareas ORDER BY creada_en DESC").fetchall()
     conn.close()
     return render_template("index.html",tareas=tareas)
+
+@app.route("/agregar",methods=["POST"])
+def agregar():
+    titulo=request.form["titulo"].strip()
+    descripcion=request.form.get("descripcion","")
+    fecha_limite=request.form.get("fecha_limite") or None
+
+    if titulo:
+        conn=get_db()
+        conn.execute("INSERT INTO tareas (titulo,descripcion,fecha_limite) VALUES (?,?,?)",(titulo,descripcion,fecha_limite))
+        conn.commit()
+        conn.close()
+    return redirect(url_for("index"))
 
 if __name__=="__main__":
     init_db()
