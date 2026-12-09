@@ -34,6 +34,22 @@ def agregar():
         conn.close()
     return redirect(url_for("index"))
 
+@app.route("/eliminar/<int:id>",methods=["POST"])
+def eliminar(id):
+    conn=get_db()
+    conn.execute("DELETE FROM tareas WHERE id=?",(id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index"))
+
+@app.route("/completar/<int:id>",methods=["POST"])
+def completar(id):
+    conn=get_db()
+    conn.execute("UPDATE tareas SET estado=CASE WHEN estado='pendiente' THEN 'completada' ELSE 'pendiente' END WHERE id=?",(id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index"))
+
 if __name__=="__main__":
     init_db()
     app.run(debug=True)
